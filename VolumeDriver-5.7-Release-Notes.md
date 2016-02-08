@@ -1,7 +1,7 @@
 # VolumeDriver 5.7.0
 
-buildtools: `5b6fd7a7a846da18954f21633338f18c286226d0`
-VolumeDriver: `814b426b74e7aaa0917336e307f455af656d37bd`
+* buildtools: `5b6fd7a7a846da18954f21633338f18c286226d0`
+* VolumeDriver: `814b426b74e7aaa0917336e307f455af656d37bd`
 
 ## Highlights
 
@@ -101,10 +101,8 @@ Some parameters might not be documented - these should be regarded as internal a
 | volume_manager | open_scos_per_volume | "32" | no | Number of open SCOs per volume | 
 | volume_manager | foc_throttle_usecs | "1000" | yes | Timeout for retrying writes to the DTL | 
 | volume_manager | foc_queue_depth | "1024" | yes | Size of the queue of entries to be sent to the DTL | 
-| volume_manager | foc_write_trigger | "8" | yes | Trigger to start writing entries in the foc queue to the backend | 
-| volume_manager | clean_interval | --- | yes | Interval between runs of scocache cleanups, in seconds.
-Should be small when running on ramdisk, larger when running on sata.
-scocache_cleanup_trigger / clean_interval should be larger than the aggregated write speed to the scocache. | 
+| volume_manager | foc_write_trigger | "8" | yes | Trigger to start writing entries in the DTL queue to the backend | 
+| volume_manager | clean_interval | --- | yes | Interval between runs of scocache cleanups, in seconds. `scocache_cleanup_trigger / clean_interval` should be larger than the aggregated write speed to the scocache. | 
 | volume_manager | sap_persist_interval | "300" | yes | Interval between writing SAP data, in seconds | 
 | volume_manager | dtl_check_interval_in_seconds | "300" | yes | Interval between checks of the DTL state of volumes | 
 | volume_manager | read_cache_default_behaviour | "CacheOnRead" | yes | Default read cache behaviour, should be CacheOnWrite, CacheOnRead or NoCache | 
@@ -115,7 +113,6 @@ scocache_cleanup_trigger / clean_interval should be larger than the aggregated w
 | volume_manager | number_of_scos_in_tlog | "20" | no | The number of SCOs that trigger a tlog rollover | 
 | volume_manager | non_disposable_scos_factor | "1.5" | no | Factor to multiply number_of_scos_in_tlog with to determine the amount of non-disposable data permitted per volume | 
 | volume_manager | metadata_cache_capacity | "8192" | no | number of metadata pages to keep cached | 
-| volume_manager | debug_metadata_path | "/opt/qbase3/var/lib/volumedriver/evidence" | no | place to store evidence when a volume is halted. | 
 | volume_manager | arakoon_metadata_sequence_size | "10" | no | Size of Arakoon sequences used to send metadata pages to Arakoon | 
 | scocache | trigger_gap | --- | no | scocache-mountpoint freespace threshold below which scocache-cleaner is triggered | 
 | scocache | backoff_gap | --- | no | scocache-mountpoint freespace objective for scocache-cleaner | 
