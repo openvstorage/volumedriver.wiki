@@ -145,8 +145,6 @@ Some parameters might not be documented - these should be regarded as internal a
 
 ## Python Dict
 
-This documentation was generated with test print_framework_parameter_dict
-branch: (detached
 revision: 51734a084bd5e7eded6dbbd1a228e4208c268c89
 build time: Wed Jan 27 10:31:05 UTC 2016
 
